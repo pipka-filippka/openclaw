@@ -11,6 +11,7 @@ import { fetchWithSsrFGuard } from "../infra/net/fetch-guard.js";
 import type { SsrFPolicy } from "../infra/net/ssrf.js";
 import { logWarn } from "../logger.js";
 import { convertHeicToJpeg } from "./media-services.js";
+import { extractOfficeContent, OFFICE_DOCUMENT_MIME_TYPES } from "./office-extract.js";
 import { extractPdfContent, type PdfExtractedImage } from "./pdf-extract.js";
 
 export type InputImageContent = PdfExtractedImage;
@@ -108,6 +109,9 @@ export const DEFAULT_INPUT_FILE_MIMES = [
   "text/csv",
   "application/json",
   "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ];
 export const DEFAULT_INPUT_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
 export const DEFAULT_INPUT_FILE_MAX_BYTES = 5 * 1024 * 1024;
@@ -427,6 +431,15 @@ export async function extractFileContentFromSource(params: {
       text,
       images: extracted.images.length > 0 ? extracted.images : undefined,
     };
+  }
+
+  if (OFFICE_DOCUMENT_MIME_TYPES.has(mimeType)) {
+    const extracted = await extractOfficeContent({
+      buffer,
+      mimeType,
+      ...(params.config ? { config: params.config } : {}),
+    });
+    return { filename, text: clampText(extracted.text, limits.maxChars) };
   }
 
   const text = clampText(decodeTextContent(buffer, charset), limits.maxChars);

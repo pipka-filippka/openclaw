@@ -105,6 +105,9 @@ export function resolveAttachmentKind(
   if ([".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".tif"].includes(ext)) {
     return "image";
   }
+  if ([".docx", ".pptx", ".xlsx"].includes(ext)) {
+    return "document";
+  }
   return "unknown";
 }
 
