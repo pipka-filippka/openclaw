@@ -1,0 +1,17 @@
+{
+  "id": "markitdown",
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "name": "Markitdown",
+  "description": "Convert Office documents (DOCX, PPTX, XLSX) to Markdown using markitdown.",
+  "contracts": {
+    "documentExtractors": ["docx", "pptx", "xlsx"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

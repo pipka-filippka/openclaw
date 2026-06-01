@@ -1,0 +1,16 @@
+{
+  "name": "@openclaw/markitdown-plugin",
+  "version": "2026.6.1",
+  "private": true,
+  "description": "OpenClaw Office document extraction plugin via markitdown",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

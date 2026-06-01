@@ -377,6 +377,14 @@ function isBinaryMediaMime(mime?: string): boolean {
     if (mime.endsWith("+json") || mime.endsWith("+xml")) {
       return false;
     }
+    // Office Open XML formats handled by the markitdown document extractor plugin.
+    if (
+      mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+      mime === "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
+      mime === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ) {
+      return false;
+    }
     return true;
   }
   return false;
