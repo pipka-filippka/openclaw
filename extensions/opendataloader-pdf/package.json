@@ -1,0 +1,15 @@
+{
+  "name": "@openclaw/opendataloader-pdf-plugin",
+  "version": "2026.6.5",
+  "private": true,
+  "description": "OpenClaw PDF extraction plugin using OpenDataLoader — better tables, accessibility, and RAG-optimized output",
+  "type": "module",
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
