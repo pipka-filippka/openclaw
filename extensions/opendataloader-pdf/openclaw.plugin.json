@@ -1,0 +1,17 @@
+{
+  "id": "opendataloader-pdf",
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "name": "OpenDataLoader PDF",
+  "description": "Extract text from PDF attachments using OpenDataLoader — better table, accessibility, and RAG-optimized output. Requires opendataloader-pdf installed and available in PATH.",
+  "contracts": {
+    "documentExtractors": ["opendataloader-pdf"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
