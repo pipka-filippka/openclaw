@@ -578,6 +578,10 @@
   - changed-files:
       - any-glob-to-any-file:
           - "extensions/perplexity/**"
+"extensions: claude-council":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "extensions/claude-council/**"
 "extensions: sglang":
   - changed-files:
       - any-glob-to-any-file:

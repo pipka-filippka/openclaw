@@ -1,0 +1,45 @@
+{
+  "id": "claude-council",
+  "name": "Claude Council",
+  "description": "Query multiple AI coding agents (Gemini, OpenAI, Grok, Perplexity) simultaneously for diverse perspectives on architecture decisions, debugging dead ends, and technology choices.",
+  "activation": {
+    "onStartup": false
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "defaultProviders": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["gemini", "openai", "grok", "perplexity"]
+        }
+      },
+      "maxTokens": {
+        "type": "number",
+        "default": 2048
+      },
+      "defaultVerbosity": {
+        "type": "string",
+        "enum": ["brief", "standard", "detailed"],
+        "default": "standard"
+      }
+    }
+  },
+  "uiHints": {
+    "defaultProviders": {
+      "label": "Default Providers",
+      "help": "Providers to query by default. Leave empty to query all configured providers."
+    },
+    "maxTokens": {
+      "label": "Max Tokens",
+      "help": "Maximum tokens per provider response (default: 2048). Reasoning models receive an 8× bump automatically.",
+      "advanced": true
+    },
+    "defaultVerbosity": {
+      "label": "Default Verbosity",
+      "help": "Default response detail level: brief (3-5 sentences), standard (balanced), or detailed (thorough with code)."
+    }
+  }
+}
