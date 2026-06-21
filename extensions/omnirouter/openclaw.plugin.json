@@ -1,0 +1,50 @@
+{
+  "id": "omnirouter",
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "providers": ["omnirouter"],
+  "providerRequest": {
+    "providers": {
+      "omnirouter": {
+        "family": "omnirouter",
+        "openAICompletions": {
+          "supportsStreamingUsage": true
+        }
+      }
+    }
+  },
+  "modelPricing": {
+    "providers": {
+      "omnirouter": {
+        "external": false
+      }
+    }
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "omnirouter",
+        "envVars": ["OMNIROUTER_API_KEY"]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "omnirouter",
+      "method": "custom",
+      "choiceId": "omnirouter",
+      "choiceLabel": "OmniRouter",
+      "choiceHint": "Self-hosted OmniRouter OpenAI-compatible gateway",
+      "groupId": "omnirouter",
+      "groupLabel": "OmniRouter",
+      "groupHint": "Self-hosted multi-provider LLM router"
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

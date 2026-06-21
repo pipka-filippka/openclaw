@@ -438,6 +438,7 @@ const BUILT_IN_MODEL_PROVIDER_OVERLAY_IDS = new Set([
   "moonshot",
   "nvidia",
   "ollama",
+  "omnirouter",
   "openai",
   "openai",
   "opencode",
