@@ -586,6 +586,10 @@
   - changed-files:
       - any-glob-to-any-file:
           - "extensions/thread-ownership/**"
+"extensions: omnirouter":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "extensions/omnirouter/**"
 "extensions: vllm":
   - changed-files:
       - any-glob-to-any-file:
